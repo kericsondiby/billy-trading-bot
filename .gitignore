@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+research/data/
+research/results/*.pkl
+research/results/*.log
+.env
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
+
+# captures des revues de design (impeccable)
+.impeccable/review/
+
+# données locales : préfixe Wine de MT5 (identifiants du terminal), bases
+data/
+*.db
+mobile/node_modules/

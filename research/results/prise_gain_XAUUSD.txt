@@ -1,0 +1,17 @@
+XAUUSD 2025-01-01 → 2026-09-30, $ par position à 0,01 lot, coûts actuels
+
+== v3.15 (en prod) : 587060 trades (922/jour), 51.4% gagnants (il en faut 61.5%), gain moyen +0.99 $, perte moyenne -1.58 $
+   total -153246 $ (-7217 $/mois), pire baisse 153250 $, par an {2025: -72049.0, 2026: -81197.0}
+   sorties : HEURE 105894.0 (-99854 $), SL 93205.0 (-284262 $), SUIVEUR 343433.0 (+101358 $), TP 43208.0 (+129624 $), TROU 1320.0 (-112 $)
+
+== proposé : 595630 trades (935/jour), 33.7% gagnants (il en faut 44.7%), gain moyen +1.20 $, perte moyenne -0.97 $
+   total -141763 $ (-6676 $/mois), pire baisse 141765 $, par an {2025: -68143.0, 2026: -73620.0}
+   sorties : HEURE 55426.0 (-4893 $), SL 347581.0 (-363954 $), SUIVEUR 158154.0 (+125944 $), TP 33520.0 (+100560 $), TROU 949.0 (+580 $)
+
+== 1 pour 1 : 599237 trades (941/jour), 36.1% gagnants (il en faut 51.5%), gain moyen +0.93 $, perte moyenne -0.99 $
+   total -177279 $ (-8349 $/mois), pire baisse 177284 $, par an {2025: -78902.0, 2026: -98377.0}
+   sorties : HEURE 56300.0 (-4918 $), SL 349212.0 (-365648 $), TP 192885.0 (+192885 $), TROU 840.0 (+402 $)
+
+== perte 1 $ seule : 601977 trades (945/jour), 36.8% gagnants (il en faut 49.6%), gain moyen +0.95 $, perte moyenne -0.93 $
+   total -144637 $ (-6812 $/mois), pire baisse 144640 $, par an {2025: -70371.0, 2026: -74266.0}
+   sorties : HEURE 28377.0 (-8009 $), SL 316640.0 (-331595 $), SUIVEUR 227797.0 (+109505 $), TP 28364.0 (+85092 $), TROU 799.0 (+370 $)

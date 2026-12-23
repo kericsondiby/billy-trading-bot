@@ -1,0 +1,131 @@
+/* PWA de Billy (routes /app) : le standard des applis de trading, au niveau de TradingView.
+   Neutres + une couleur d'action (bleu) ; vert et rouge pour les chiffres et les sens ; ambre
+   seulement pour l'état armé. Jetons OKLCH « L C H », lus par Tailwind (couleurs pwa-*). */
+
+html.pwa {
+  --p-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --p-bg: 1 0 0;
+  --p-bar: 0.972 0.004 264;
+  --p-line: 0.912 0.006 264;
+  --p-ink: 0.215 0.022 266;
+  --p-ink-2: 0.5 0.016 266;
+  --p-ink-3: 0.68 0.012 266;
+  --p-accent: 0.54 0.215 265;
+  --p-link: 0.52 0.215 265;
+  --p-up: 0.52 0.115 173;
+  --p-down: 0.545 0.2 24;
+  --p-armed: 0.78 0.155 70;
+  --p-on-armed: 0.24 0.05 60;
+  color-scheme: light;
+}
+
+html.pwa.dark {
+  --p-bg: 0.165 0.005 266;
+  --p-bar: 0.205 0.008 266;
+  --p-line: 0.285 0.012 266;
+  --p-ink: 0.93 0.006 266;
+  --p-ink-2: 0.72 0.012 266;
+  --p-ink-3: 0.52 0.012 266;
+  --p-accent: 0.53 0.2 265;
+  --p-link: 0.74 0.13 265;
+  --p-up: 0.7 0.13 172;
+  --p-down: 0.68 0.19 22;
+  --p-armed: 0.8 0.15 72;
+  --p-on-armed: 0.24 0.05 60;
+  color-scheme: dark;
+}
+
+html.pwa body {
+  background: oklch(var(--p-bg));
+  color: oklch(var(--p-ink));
+  font-family: var(--p-font);
+  font-size: 15px;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.pwa ::selection {
+  background: oklch(var(--p-accent) / 0.22);
+}
+
+html.pwa :focus-visible {
+  outline: 2px solid oklch(var(--p-link));
+  outline-offset: 2px;
+}
+
+html.pwa input::placeholder {
+  color: oklch(var(--p-ink-2));
+}
+
+html.pwa * {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(var(--p-ink-3) / 0.6) transparent;
+}
+
+/* Feuilles du bas (<dialog> modal) : confirmation des gestes qui engagent de l'argent. */
+.pwa-sheet {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 560px;
+  max-height: 88dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  background: oklch(var(--p-bg));
+  color: oklch(var(--p-ink));
+  box-shadow: 0 -8px 32px oklch(0 0 0 / 0.18);
+}
+
+.pwa-sheet::backdrop {
+  background: oklch(0 0 0 / 0.42);
+}
+
+.pwa-sheet[open] {
+  animation: pwa-sheet-in 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pwa-sheet[open]::backdrop {
+  animation: pwa-fade-in 260ms ease-out;
+}
+
+@keyframes pwa-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes pwa-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Le cours change : un éclair bref de la couleur du sens, comme sur les cotations. */
+.pwa-tick-up {
+  animation: pwa-tick-up 700ms ease-out;
+}
+
+.pwa-tick-down {
+  animation: pwa-tick-down 700ms ease-out;
+}
+
+@keyframes pwa-tick-up {
+  from {
+    background: oklch(var(--p-up) / 0.22);
+  }
+}
+
+@keyframes pwa-tick-down {
+  from {
+    background: oklch(var(--p-down) / 0.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pwa-sheet[open],
+  .pwa-sheet[open]::backdrop,
+  .pwa-tick-up,
+  .pwa-tick-down {
+    animation: none;
+  }
+}

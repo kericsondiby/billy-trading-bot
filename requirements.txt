@@ -1,0 +1,9 @@
+fastapi==0.142.2
+uvicorn==0.54.0
+pandas==3.0.6
+numpy==2.5.3
+rpyc==6.0.2
+markdown==3.11
+itsdangerous==2.2.0
+cryptography==50.0.2
+psycopg[binary]==3.3.6

@@ -1,0 +1,13 @@
+XAUUSD 2025-01-01 → 2026-09-30, $ par position à 0,01 lot, coûts actuels
+couleur        | sortie v3.15 (en prod)  |  926/jour | 51.4% gagnants (il en faut 61.8%) | -0.267 $/trade |   -7425 $/mois | par an {2025: -73963.0, 2026: -83700.0}
+couleur        | sortie proposé          |  939/jour | 33.7% gagnants (il en faut 44.9%) | -0.242 $/trade |   -6824 $/mois | par an {2025: -70080.0, 2026: -74824.0}
+2 bougies      | sortie v3.15 (en prod)  |  471/jour | 51.0% gagnants (il en faut 61.6%) | -0.273 $/trade |   -3862 $/mois | par an {2025: -39576.0, 2026: -42432.0}
+2 bougies      | sortie proposé          |  470/jour | 33.3% gagnants (il en faut 44.8%) | -0.248 $/trade |   -3502 $/mois | par an {2025: -36640.0, 2026: -37728.0}
+3 bougies      | sortie v3.15 (en prod)  |  229/jour | 50.8% gagnants (il en faut 61.5%) | -0.276 $/trade |   -1897 $/mois | par an {2025: -19318.0, 2026: -20955.0}
+3 bougies      | sortie proposé          |  229/jour | 33.0% gagnants (il en faut 44.6%) | -0.252 $/trade |   -1732 $/mois | par an {2025: -18062.0, 2026: -18704.0}
+grande         | sortie v3.15 (en prod)  |   30/jour | 48.3% gagnants (il en faut 59.7%) | -0.335 $/trade |    -298 $/mois | par an {2025: -2983.0, 2026: -3343.0}
+grande         | sortie proposé          |   30/jour | 30.6% gagnants (il en faut 42.4%) | -0.275 $/trade |    -245 $/mois | par an {2025: -2619.0, 2026: -2581.0}
+englobante     | sortie v3.15 (en prod)  |  111/jour | 51.4% gagnants (il en faut 61.1%) | -0.250 $/trade |    -830 $/mois | par an {2025: -8693.0, 2026: -8910.0}
+englobante     | sortie proposé          |  111/jour | 33.9% gagnants (il en faut 44.9%) | -0.235 $/trade |    -784 $/mois | par an {2025: -8279.0, 2026: -8333.0}
+contre grande  | sortie v3.15 (en prod)  |   30/jour | 53.2% gagnants (il en faut 61.8%) | -0.251 $/trade |    -224 $/mois | par an {2025: -1966.0, 2026: -2779.0}
+contre grande  | sortie proposé          |   30/jour | 33.4% gagnants (il en faut 43.2%) | -0.223 $/trade |    -198 $/mois | par an {2025: -1923.0, 2026: -2277.0}

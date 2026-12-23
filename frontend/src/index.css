@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Aurum Trader palette — deep indigo console with saturated gradient charts.
+ *
+ * Structure tokens swap between themes; the chart palette below does not —
+ * the reference keeps the same saturated hues on both grounds, and they read
+ * well against white and against indigo alike.
+ *
+ * Values are HSL triplets without the hsl() wrapper so Tailwind's
+ * `hsl(var(--x) / <alpha-value>)` pattern can apply opacity.
+ */
+:root {
+  --canvas: 246 50% 96%;          /* #f1f0fa page ground */
+  --surface: 0 0% 100%;           /* #ffffff cards */
+  --surface-raised: 249 58% 97%;  /* #f6f5fc tracks, hover fills */
+  --surface-sunk: 246 40% 95%;    /* #eeedf7 inset wells */
+  --sidebar: 0 0% 100%;           /* the light theme's rail is white */
+  --line: 249 33% 91%;            /* #e4e2f0 */
+  --line-strong: 248 28% 84%;     /* #d4d0e6 */
+
+  --ink: 246 27% 14%;             /* #1c1a2e */
+  --ink-muted: 246 17% 48%;       /* #6b6790 */
+  --ink-dim: 247 19% 65%;         /* #9a96b8 */
+
+  --accent: 255 78% 59%;          /* #6d45e8 violet — nav, focus, primary */
+  --accent-fg: 0 0% 100%;
+
+  --bull: 152 62% 34%;            /* #218b5e */
+  --bear: 350 74% 48%;            /* #d61f42 */
+  --warn: 32 92% 45%;             /* #dc7a06 */
+
+  --shadow: 250 40% 20%;
+
+  --rail-w: 268px;
+
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: 248 44% 13%;          /* #171331 */
+  --surface: 250 37% 20%;         /* #262045 */
+  --surface-raised: 250 32% 25%;  /* #332c55 */
+  --surface-sunk: 248 44% 11%;    /* #120f27 */
+  --sidebar: 249 43% 16%;         /* #1c1739 */
+  --line: 251 26% 28%;            /* #3b3459 */
+  --line-strong: 251 24% 36%;     /* #4d4572 */
+
+  --ink: 249 70% 96%;             /* #f0eefc */
+  --ink-muted: 251 27% 75%;       /* #b4aed0 */
+  --ink-dim: 249 16% 57%;         /* #8580a3 */
+
+  --accent: 252 94% 67%;          /* #7c5cfa */
+  --accent-fg: 0 0% 100%;
+
+  --bull: 152 62% 52%;            /* #3fce8e */
+  --bear: 350 90% 68%;            /* #fa6482 */
+  --warn: 36 94% 62%;             /* #fab441 */
+
+  --shadow: 250 60% 4%;
+
+  color-scheme: dark;
+}
+
+/* Decorative chart palette — identical in both themes on purpose. Each pair
+   is a gradient stop set: `-2` is the darker/deeper end. */
+:root,
+.dark {
+  --chart-amber: 38 100% 68%;     /* #ffc65c */
+  --chart-amber-2: 11 100% 61%;   /* #ff5e3a */
+  --chart-rose: 344 100% 74%;     /* #ff7a9c */
+  --chart-rose-2: 342 81% 53%;    /* #e8264f */
+  --chart-sky: 190 100% 74%;      /* #7ae7ff */
+  --chart-sky-2: 218 100% 58%;    /* #2b7fff */
+  --chart-violet: 269 97% 75%;    /* #c084fc */
+  --chart-violet-2: 263 70% 50%;  /* #6d28d9 */
+  --chart-teal: 187 85% 53%;      /* #22d3ee */
+}
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+
+  body {
+    @apply bg-canvas font-body text-ink antialiased;
+    margin: 0;
+    /* A single element that refuses to shrink turns the whole console into a
+       sideways-scrolling page on a phone. Wide content (tables, the gate
+       chain) scrolls inside its own container instead.
+       `clip`, NOT `hidden`: `overflow-x: hidden` makes the body a scroll
+       container, and that silently breaks `position: sticky` on the topbar and
+       the rail. `clip` crops without creating one. Safari below 16 ignores it
+       and simply allows the sideways scroll again — the old behaviour, not a
+       broken one. */
+    overflow-x: clip;
+  }
+
+  ::selection {
+    @apply bg-accent/25;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--accent));
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--line-strong));
+    border-radius: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* A card floats on the ground: generous radius, soft shadow, hairline
+     border that mostly matters in the dark theme where the shadow can't
+     separate the surface from the canvas. */
+  .card {
+    @apply flex min-w-0 flex-col rounded-lg border border-line bg-surface shadow-card;
+  }
+  .card-header {
+    @apply flex shrink-0 items-center justify-between gap-2 px-4 pt-3.5 pb-2 sm:gap-3;
+  }
+  /* `min-w-0` so the title can actually shrink: a flex child defaults to
+     min-width:auto, which means a long title pushes the chip beside it out of
+     the card instead of ellipsing. */
+  .card-title {
+    @apply min-w-0 truncate text-[15px] font-bold tracking-[-0.01em] text-ink;
+  }
+  .card-body {
+    @apply px-4 pb-4;
+  }
+
+  /* A card whose body scrolls needs a definite height to scroll *within*.
+     Without this the card grows to fit its content, the inner
+     `flex-1 overflow-y-auto` region never gets constrained, and the panel
+     silently overflows its slot instead of showing a scrollbar. Pair it with
+     a wrapper that has a real height (h-[22rem], not max-h-). */
+  .card-fill {
+    @apply h-full min-h-0;
+  }
+
+  .eyebrow {
+    @apply text-2xs font-semibold uppercase tracking-widest text-ink-dim;
+  }
+
+  /* The reference's period selector: a small rounded chip with a chevron.
+     Used as a real control where there's something to pick, and as a static
+     label where there isn't — never as a decorative fake dropdown. */
+  .chip {
+    @apply inline-flex shrink-0 items-center gap-1.5 rounded-md border border-line bg-surface-raised px-2.5 py-1 text-2xs font-semibold text-ink-muted;
+  }
+  .chip-button {
+    @apply transition-colors hover:border-line-strong hover:text-ink;
+  }
+  /* A chip that only explains or decorates. On a phone the card title needs
+     the whole width, and an explanatory chip beside it either wraps the header
+     onto two lines or squeezes the title into an ellipsis. Informative chips
+     (counts, limits) keep the plain `.chip` and stay visible. */
+  .chip-hint {
+    @apply hidden sm:inline-flex;
+  }
+
+  /* Square icon button. Sized for a fingertip on touch screens — 36px is
+     comfortable with a mouse and frustrating with a thumb — and tightened back
+     down from `sm` up, where a pointer is likely. */
+  .icon-btn {
+    @apply grid h-10 w-10 shrink-0 place-items-center rounded-md text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink sm:h-9 sm:w-9;
+  }
+
+  /* Inset well for segmented controls and the log. */
+  .well {
+    @apply rounded-md bg-surface-sunk;
+  }
+
+  /* Range input: pseudo-elements can't be reached from utility classes.
+     `--fill` is set inline so the filled portion follows the value on WebKit,
+     which has no ::-moz-range-progress equivalent. */
+  .risk-range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    /* Split into colour + image rather than stacking a colour as a background
+       layer in the shorthand: the shorthand form parses, but only because the
+       trailing colour is read as background-color, which is easy to break by
+       reordering later. */
+    background-color: hsl(var(--surface-sunk));
+    background-image: linear-gradient(
+      to right,
+      hsl(var(--chart-violet)) 0%,
+      hsl(var(--chart-violet-2)) var(--fill, 0%),
+      transparent var(--fill, 0%)
+    );
+  }
+  .risk-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -5px;
+    border-radius: 50%;
+    background: hsl(var(--surface));
+    border: 3px solid hsl(var(--chart-violet-2));
+    box-shadow: 0 2px 6px hsl(var(--shadow) / 0.3);
+  }
+  .risk-range::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: hsl(var(--surface-sunk));
+  }
+  .risk-range::-moz-range-progress {
+    height: 6px;
+    border-radius: 999px;
+    background: hsl(var(--chart-violet-2));
+  }
+  .risk-range::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: hsl(var(--surface));
+    border: 3px solid hsl(var(--chart-violet-2));
+  }
+}

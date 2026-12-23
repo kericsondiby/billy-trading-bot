@@ -1,0 +1,79 @@
+# Billy en local : le terminal MetaTrader 5 (Wine + bureau noVNC + pont RPyC) et le robot (moteur + API + console web).
+#   ./scripts/init-env.sh      crée .env avec des secrets aléatoires
+#   docker compose up -d --build
+#   console : http://localhost:8000   bureau MT5 (VNC) : http://localhost:3000
+# Les ports sont liés à 127.0.0.1 : rien n'est joignable depuis le réseau. Le pont RPyC (8001) n'est jamais publié :
+# il n'a pas d'authentification et accepte pickle, seul le conteneur billy le joint, par le réseau interne du projet.
+name: billy-local
+
+x-billy: &billy
+  build: .
+  image: billy:local
+  restart: unless-stopped
+  depends_on: [mt5]
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status == 200 else 1)"]
+    interval: 30s
+    timeout: 5s
+    retries: 3
+    start_period: 60s
+
+services:
+  mt5:
+    build: ./mt5
+    image: billy-mt5:local
+    restart: unless-stopped
+    shm_size: 1gb
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - CUSTOM_USER=${VNC_USER:-billy}
+      - PASSWORD=${VNC_PASSWORD:?lancez ./scripts/init-env.sh}
+      # Facultatif : sans ces trois variables, connectez-vous au compte depuis le bureau VNC (Fichier > Connexion).
+      - MT5_LOGIN=${MT5_LOGIN:-}
+      - MT5_PASSWORD=${MT5_PASSWORD:-}
+      - MT5_SERVER=${MT5_SERVER:-}
+    volumes:
+      - ./data/mt5:/config  # préfixe Wine (~3 Go après la 1re installation) et identifiants enregistrés par MT5
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  billy:
+    <<: *billy
+    environment: &billy-env
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?lancez ./scripts/init-env.sh}
+      SECRET_KEY: ${SECRET_KEY:?lancez ./scripts/init-env.sh}
+      BILLY_VAULT_KEY: ${BILLY_VAULT_KEY:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      MT5_HOST: mt5
+      MT5_PORT: "8001"
+      SYMBOL: XAUUSD
+      PAPER_CAPITAL: ${PAPER_CAPITAL:-25000}
+      BILLY_ALLOW_REAL: ${BILLY_ALLOW_REAL:-0}
+      BILLY_MAX_RISK: ${BILLY_MAX_RISK:-0}
+      BILLY_GAIN: ${BILLY_GAIN:-0.01}
+      SESSION_HTTPS_ONLY: "false"  # console servie en http sur localhost ; "true" derrière un proxy HTTPS
+    volumes:
+      - billy_data:/app/var  # base SQLite (trades, réglages, comptes)
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  # Facultatif : une 2e instance sur le bitcoin, branchée sur le même terminal (docker compose --profile btc up -d).
+  # Elle suit le compte choisi depuis l'instance de l'or et ne le change jamais.
+  billy-btc:
+    <<: *billy
+    profiles: [btc]
+    depends_on: [billy]
+    environment:
+      <<: *billy-env
+      SYMBOL: BTCUSD
+      BILLY_FOLLOW_TERMINAL: "1"
+    volumes:
+      - billy_btc_data:/app/var
+    ports:
+      - "127.0.0.1:8001:8000"
+
+volumes:
+  billy_data:
+  billy_btc_data:

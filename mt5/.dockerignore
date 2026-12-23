@@ -1,0 +1,6 @@
+# Contexte minimal de l'image MT5.
+*
+!Dockerfile
+!defaults
+!Metatrader
+!fix

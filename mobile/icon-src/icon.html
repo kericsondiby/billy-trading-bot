@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Score; src: url('../node_modules/@expo-google-fonts/barlow-condensed/800ExtraBold_Italic/BarlowCondensed_800ExtraBold_Italic.ttf'); }
+html, body { margin: 0; background: transparent; }
+.c { position: relative; width: 1024px; height: 1024px; overflow: hidden; }
+.bg { background: #0A111E; }
+.b { position: absolute; left: 0; right: 0; top: 50%; transform: translate(-14px, -50%); text-align: center; font-family: Score; font-size: 560px; line-height: 1; color: #F4F7FB; letter-spacing: 0; }
+.dot { position: absolute; width: 112px; height: 112px; border-radius: 50%; background: #FF3D3D; left: 640px; top: 262px; }
+.mono .b, .mono .dot { color: #fff; background: none; }
+.mono .dot { background: #fff; }
+.small .b { font-size: 420px; transform: translate(-10px, -50%); }
+.small .dot { width: 84px; height: 84px; left: 600px; top: 330px; }
+</style></head>
+<body>
+<!-- full : icône classique (fond nuit), foreground / monochrome : icône adaptative dans la zone sûre -->
+<div id="full" class="c bg"><div class="b">B</div><div class="dot"></div></div>
+<div id="fg" class="c small"><div class="b">B</div><div class="dot"></div></div>
+<div id="mono" class="c small mono"><div class="b">B</div><div class="dot"></div></div>
+<div id="splash" class="c"><div class="b">B</div><div class="dot"></div></div>
+</body></html>
